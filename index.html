@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTFOLIO · 建筑作品集</title>
+
+  <!-- 字体：标题艺术高对比衬线(Bodoni Moda + Cormorant Garamond + Noto Serif SC)，正文无衬线(Inter + Noto Sans SC) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400&family=Noto+Serif+SC:wght@400;500;600;700&family=Orbitron:wght@200;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS v3（Play CDN，纯前端无需构建） -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // 将设计色板与字体注入 Tailwind，便于按需使用工具类
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { cream: "#F4EFE7", charcoal: "#2A2620", muted: "#8C8378" },
+          fontFamily: {
+            serif: ['"Bodoni Moda"', '"Cormorant Garamond"', '"Noto Serif SC"', "serif"],
+            sans: ['Inter', '"Noto Sans SC"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css?v=20260813i" />
+</head>
+
+<body>
+  <!-- 顶部极简导航：左上角汉堡 + 品牌，点击展开全屏覆盖菜单 -->
+  <header id="nav" class="nav">
+    <div class="nav__inner">
+      <button id="nav-toggle" class="nav__toggle" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="#home" class="nav__brand">PORTFOLIO</a>
+    </div>
+  </header>
+
+  <!-- 全屏覆盖菜单：仅四大类，点击平滑滚动到对应分屏 -->
+  <div id="mobile-menu" class="mobile-menu">
+    <a href="#home">首页</a>
+    <a href="#about">关于</a>
+    <a href="#work-1">作品</a>
+    <a href="#contact">联系</a>
+  </div>
+
+  <!-- 右侧 7 段进度指示：明确"共 7 个部分"且指示当前所在 -->
+  <nav class="side-dots" aria-label="分屏进度">
+    <a href="#home" data-target="home" class="is-active"><span>01 首页</span></a>
+    <a href="#about" data-target="about"><span>02 关于</span></a>
+    <a href="#work-1" data-target="work-1"><span>03 作品 01</span></a>
+    <a href="#work-2" data-target="work-2"><span>04 作品 02</span></a>
+    <a href="#work-3" data-target="work-3"><span>05 作品 03</span></a>
+    <a href="#work-4" data-target="work-4"><span>06 作品 04</span></a>
+    <a href="#contact" data-target="contact"><span>07 联系</span></a>
+  </nav>
+
+  <main>
+    <!-- 01 ── 首页 / Hero 首屏：100vh 全屏横向轮播 + 居中纤细品牌 -->
+    <section id="home" class="panel hero">
+      <div class="hero__track">
+        <div class="hero__slide">
+          <div class="hero__img-scale"><img src="https://picsum.photos/seed/arch-hero1/1920/1280" alt="建筑影像 一" fetchpriority="high" decoding="async" /></div>
+        </div>
+        <div class="hero__slide">
+          <div class="hero__img-scale"><img src="https://picsum.photos/seed/arch-hero2/1920/1280" alt="建筑影像 二" /></div>
+        </div>
+        <div class="hero__slide">
+          <div class="hero__img-scale"><img src="https://picsum.photos/seed/arch-hero3/1920/1280" alt="建筑影像 三" /></div>
+        </div>
+        <div class="hero__slide">
+          <div class="hero__img-scale"><img src="https://picsum.photos/seed/arch-hero4/1920/1280" alt="建筑影像 四" /></div>
+        </div>
+        <!-- 克隆首图：用于无缝循环 -->
+        <div class="hero__slide hero__slide--clone">
+          <div class="hero__img-scale"><img src="https://picsum.photos/seed/arch-hero1/1920/1280" alt="" aria-hidden="true" /></div>
+        </div>
+      </div>
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <h1 class="hero__brand">ARCHITECTURE</h1>
+      </div>
+      <button class="hero__scroll" type="button" aria-label="向下滚动浏览">
+        <span>Scroll</span>
+        <span class="hero__scroll-arrow"></span>
+      </button>
+    </section>
+
+    <!-- 02 ── 关于 -->
+    <section id="about" class="panel about">
+      <span class="panel__num" aria-hidden="true">02</span>
+      <span class="deco" aria-hidden="true" style="top: -2vh; right: 4vw;">筑</span>
+      <div class="about__head">
+        <p class="section__label reveal">关于 / About</p>
+      </div>
+      <div class="about__grid">
+        <div class="about__media reveal">
+          <img src="https://picsum.photos/seed/arch-about/1100/1300" alt="主理人" />
+        </div>
+        <div class="about__text">
+          <p class="reveal delay-2">
+            PORTFOLIO 是一间专注于文化与居住建筑的设计工作室。我们相信建筑应当谦逊——
+            让光线、材料与地形成为主角，而非形式本身的炫技。
+          </p>
+          <p class="reveal delay-3">
+            过去十年间，我们完成了美术馆、山隐居所、城市图书馆等二十余个建成项目，
+            并持续在「留白」与「呼吸感」之间寻找平衡点。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 ── 作品 01 · 共栖 -->
+    <section id="work-1" class="panel work-panel">
+      <span class="panel__num" aria-hidden="true">03</span>
+      <div class="work-panel__inner">
+        <div class="work-panel__text">
+          <p class="section__label reveal delay-1">作品 01 / Selected Work</p>
+          <h2 class="work__name reveal delay-2">共栖</h2>
+          <ul class="detail__meta reveal delay-2">
+            <li><b>类型</b>城市更新</li>
+            <li><b>地点</b>广东 广州</li>
+            <li><b>年份</b>2026</li>
+            <li><b>规模</b>4,200 ㎡</li>
+          </ul>
+          <p class="work-panel__concept reveal delay-3">
+            锈蚀是昨天的肌理，绿意是未来的序章，共栖于厂区遗存中。以工业遗存为底，以绿色漫游为笔，将破败尺度转化为宜人社区枢纽，工业遗产在呼吸间被激活。改造并不是抹去痕迹，而是使历史成为流动的风景——让人们感受新旧交织的呼吸。工业遗产不再静默，它缝合两岸，激活老城，成为了一个有温度的生活容器
+          </p>
+          <a href="works/work-1.html" class="work-panel__cta reveal delay-4">查看项目<span aria-hidden="true">→</span></a>
+        </div>
+        <div class="work-panel__media">
+          <a href="works/work-1.html" class="detail__figure reveal delay-1">
+            <img src="images/work-1/cover.jpg" alt="共栖 封面" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 ── 作品 02 · 叠隙 -->
+    <section id="work-2" class="panel work-panel">
+      <span class="panel__num" aria-hidden="true">04</span>
+      <div class="work-panel__inner">
+        <div class="work-panel__text">
+          <p class="section__label reveal delay-1">作品 02 / Selected Work</p>
+          <h2 class="work__name reveal delay-2">叠隙 </h2>
+          <ul class="detail__meta reveal delay-2">
+            <li><b>类型</b>居住建筑</li>
+            <li><b>地点</b>中国 莫干山</li>
+            <li><b>年份</b>2022</li>
+            <li><b>规模</b>320 ㎡</li>
+          </ul>
+          <p class="work-panel__concept reveal delay-3">
+            巷道是时间的刻度，宽窄记录着空间被侵占的强度。城中村的“负空间”暴露了城市化的真实伤口——路越窄，生长越野蛮。针对三类道路的处境，以双层立面系统介入，赋予“负空间”以新的功能与身份：让界面回应冲突，让缝隙承载生活，在挤压中重新定义边界，在混乱中建立秩序。叠隙之间，旧城获得了新生的坐标
+          </p>
+          <a href="works/work-2.html" class="work-panel__cta reveal delay-4">查看项目<span aria-hidden="true">→</span></a>
+        </div>
+        <div class="work-panel__media">
+          <a href="works/work-2.html" class="detail__figure reveal delay-1">
+            <img src="images/work-2/cover.jpg" alt="叠隙  封面" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 ── 作品 03 · 城市脉络图书馆 -->
+    <section id="work-3" class="panel work-panel">
+      <span class="panel__num" aria-hidden="true">05</span>
+      <div class="work-panel__inner">
+        <div class="work-panel__text">
+          <p class="section__label reveal delay-1">作品 03 / Selected Work</p>
+          <h2 class="work__name reveal delay-2">城市脉络 · 图书馆</h2>
+          <ul class="detail__meta reveal delay-2">
+            <li><b>类型</b>公共建筑</li>
+            <li><b>地点</b>中国 成都</li>
+            <li><b>年份</b>2024</li>
+            <li><b>规模</b>18,000 ㎡</li>
+          </ul>
+          <p class="work-panel__concept reveal delay-3">
+            我们把"阅读"理解为一种城市的漫游。图书馆的中庭如峡谷般纵向切开整个体量，读者沿连续坡道盘旋而上，
+            在行进中完成一次关于知识与城市的阅读。外立面以错动的混凝土格构过滤强光，室内始终处于柔和漫射光中。
+          </p>
+          <a href="works/work-3.html" class="work-panel__cta reveal delay-4">查看项目<span aria-hidden="true">→</span></a>
+        </div>
+        <div class="work-panel__media">
+          <a href="works/work-3.html" class="detail__figure reveal delay-1">
+            <img src="images/work-3/cover.jpg" alt="城市脉络图书馆 封面" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 ── 作品 04 · 水岸剧场 -->
+    <section id="work-4" class="panel work-panel">
+      <span class="panel__num" aria-hidden="true">06</span>
+      <div class="work-panel__inner">
+        <div class="work-panel__text">
+          <p class="section__label reveal delay-1">作品 04 / Selected Work</p>
+          <h2 class="work__name reveal delay-2">水岸剧场</h2>
+          <ul class="detail__meta reveal delay-2">
+            <li><b>类型</b>文化建筑</li>
+            <li><b>地点</b>中国 千岛湖</li>
+            <li><b>年份</b>2023</li>
+            <li><b>规模</b>6,500 ㎡</li>
+          </ul>
+          <p class="work-panel__concept reveal delay-3">
+            剧场不必封闭，它可以向水面彻底打开。一袭薄壳混凝土屋顶悬挑于湖面之上，将主舞台轻轻倒映进水里，
+            观众席以缓坡没入岸线，演出开始的那一刻，自然与人工的边界被悄然抹去。
+          </p>
+          <a href="works/work-4.html" class="work-panel__cta reveal delay-4">查看项目<span aria-hidden="true">→</span></a>
+        </div>
+        <div class="work-panel__media">
+          <a href="works/work-4.html" class="detail__figure reveal delay-1">
+            <img src="images/work-4/cover.jpg" alt="水岸剧场 封面" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 ── 联系 -->
+    <section id="contact" class="panel contact">
+      <span class="panel__num" aria-hidden="true">07</span>
+      <p class="section__label reveal">联系 / Contact</p>
+      <h2 class="contact__title reveal delay-1">欢迎来信，聊聊你的场所。</h2>
+      <a class="contact__email reveal delay-2" href="mailto:hello@zhustudio.com">hello@zhustudio.com</a>
+      <div class="contact__meta reveal delay-3">
+        <span>工作室 · 中国 杭州</span>
+        <span>Instagram · @zhu.studio</span>
+        <span>WeChat · zhu-studio</span>
+      </div>
+      <div class="panel__foot">
+        <span>© 2026 PORTFOLIO</span>
+        <span>Designed with Vibe Coding</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 右下角悬浮头像按钮（同一页内平滑滚动至联系分屏） -->
+  <a class="avatar-btn" href="#contact" aria-label="联系主理人">
+    <img src="https://picsum.photos/seed/arch-avatar/200/200" alt="主理人头像" fetchpriority="high" decoding="async" />
+  </a>
+
+  <!-- 滚动驱动动画（GSAP/ScrollTrigger，无 Lenis 以保证分屏滑动丝滑） -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js?v=20260813w"></script>
+</body>
+</html>

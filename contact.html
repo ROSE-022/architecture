@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>联系 · PORTFOLIO 建筑作品集</title>
+
+  <!-- 字体：与首页一致 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS v3（Play CDN，纯前端无需构建） -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { cream: "#F4EFE7", charcoal: "#2A2620", muted: "#8C8378" },
+          fontFamily: {
+            serif: ['"Bodoni Moda"', '"Cormorant Garamond"', '"Noto Serif SC"', "serif"],
+            sans: ['Inter', '"Noto Sans SC"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css?v=20260813i" />
+</head>
+
+<body>
+  <!-- 页面间跳转的幕布式转场遮罩；内联脚本在进场时定格覆盖，避免白屏闪烁 -->
+  <div id="page-transition" aria-hidden="true"><span class="pt-brand">PORTFOLIO</span></div>
+  <script>
+    (function () { try { if (sessionStorage.getItem("pt") === "1") { var o = document.getElementById("page-transition"); if (o) { o.classList.add("no-trans"); o.style.transform = "translateY(0)"; } } } catch (e) {} })();
+  </script>
+
+  <!-- 顶部极简导航 -->
+  <header id="nav" class="nav">
+    <div class="nav__inner">
+      <button id="nav-toggle" class="nav__toggle" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="nav__brand">PORTFOLIO</a>
+    </div>
+  </header>
+
+  <!-- 全屏覆盖菜单：明确列出全部 7 个页面 -->
+  <div id="mobile-menu" class="mobile-menu">
+    <a href="index.html">首页</a>
+    <a href="about.html">关于</a>
+    <span class="menu__label">作品 · Works</span>
+    <a href="works/work-1.html">作品 01 · 留白美术馆</a>
+    <a href="works/work-2.html">作品 02 · 山隐居所</a>
+    <a href="works/work-3.html">作品 03 · 城市脉络图书馆</a>
+    <a href="works/work-4.html">作品 04 · 水岸剧场</a>
+    <a href="contact.html">联系</a>
+  </div>
+
+  <main>
+    <!-- 联系板块：简洁展示联系方式 -->
+    <section class="section contact">
+      <p class="section__label reveal">联系 / Contact</p>
+      <h1 class="contact__title reveal delay-1">欢迎来信，聊聊你的场所。</h1>
+      <a class="contact__email reveal delay-2" href="mailto:hello@zhustudio.com">hello@zhustudio.com</a>
+      <div class="contact__meta reveal delay-3">
+        <span>工作室 · 中国 杭州</span>
+        <span>Instagram · @zhu.studio</span>
+        <span>WeChat · zhu-studio</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部简约版权信息 -->
+  <footer class="footer">
+    <span>© 2026 PORTFOLIO</span>
+    <span>Designed with Vibe Coding</span>
+  </footer>
+
+  <!-- 右下角悬浮头像按钮（联系页自身，指向邮件更直接） -->
+  <a class="avatar-btn" href="mailto:hello@zhustudio.com" aria-label="发邮件给主理人">
+    <img src="https://picsum.photos/seed/arch-avatar/200/200" alt="主理人头像" />
+  </a>
+
+  <!-- 平滑滚动 + 滚动驱动动画 -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js?v=20260813w"></script>
+</body>
+</html>

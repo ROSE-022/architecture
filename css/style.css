@@ -1,0 +1,798 @@
+/* =========================================================
+   PORTFOLIO · 建筑作品集
+   设计基调：Editorial 杂志排版 / 暖米白 + 炭黑 / 极简隐形
+   规则：无圆角、无阴影、无装饰色块、无渐变（仅 Hero 一层纯色压暗以保证文字可读）
+   ========================================================= */
+
+:root {
+  --bg: #0e0e0e;                   /* 主背景：近黑 */
+  --fg: #f4efe7;                   /* 主文字：暖白（原米白，保持色调统一） */
+  --muted: #9a948a;                /* 次要文字：弱化暖灰，用于 hover 与次要信息 */
+  --line: rgba(244, 239, 231, 0.14); /* 极淡白色细线，仅用于编辑式分隔 */
+  --cream: var(--bg);              /* 兼容旧名 → 黑底 */
+  --charcoal: var(--fg);           /* 兼容旧名 → 白字 */
+}
+
+/* 作品详情页：纯白字体（首页保持暖白 --fg，不在此覆盖） */
+body.work-detail {
+  --fg: #ffffff;
+  --muted: #ffffff;
+}
+
+/* 基础重置与排版 */
+* { box-sizing: border-box; }
+
+html {
+  margin: 0;                        /* 消除浏览器默认边距，防止左右露黑 */
+  padding: 0;
+  scroll-behavior: smooth;           /* 锚点 / 菜单点击：原生平滑滚动 */
+  scroll-snap-type: y mandatory;     /* 每次只显示一个部分，滑动即整屏切换（JS 接管时由 .snap-controlled 关闭） */
+}
+/* JS 平滑滑行接管后关闭原生 snap 与 smooth，避免双重吸附抢滚动、干扰逐帧滑行 */
+html.snap-controlled { scroll-snap-type: none; scroll-behavior: auto; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: "Inter", "Noto Sans SC", sans-serif;
+  font-weight: 300;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  /* 进入站点时的整体淡入（即"页面转场"进场） */
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+body.loaded { opacity: 1; }
+
+h1, h2, h3, .serif {
+  font-family: "Bodoni Moda", "Cormorant Garamond", "Noto Serif SC", serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+img { max-width: 100%; }
+
+/* ---------- 导航 ---------- */
+.nav {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  z-index: 50;
+  color: var(--fg); /* 始终浅色：浮于深色图与深色区块之上 */
+  transition: background 0.4s ease, backdrop-filter 0.4s ease;
+}
+/* 滚过首屏后：轻微毛玻璃，提升可读性（仍为深色，不破坏极简） */
+.nav--scrolled {
+  background: rgba(14, 14, 14, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1.4rem 6vw; /* 左侧 6vw 预留空位，汉堡与品牌落于顶部最左 */
+}
+.nav__brand {
+  font-family: "Bodoni Moda", "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+}
+/* 内联链接统一收进汉堡覆盖菜单 */
+.nav__links { display: none; }
+
+/* 汉堡按钮：常驻左上，极简三道细线 */
+.nav__toggle {
+  display: block;
+  position: relative;
+  width: 30px; height: 18px;
+  background: none; border: none; padding: 0;
+  cursor: pointer; color: inherit;
+}
+.nav__toggle span {
+  position: absolute; left: 0;
+  width: 100%; height: 1.5px;
+  background: currentColor;
+  transition: 0.35s ease;
+}
+.nav__toggle span:nth-child(1) { top: 0; }
+.nav__toggle span:nth-child(2) { top: 8px; }
+.nav__toggle span:nth-child(3) { top: 16px; }
+.nav__toggle.open span:nth-child(1) { top: 8px; transform: rotate(45deg); }
+.nav__toggle.open span:nth-child(2) { opacity: 0; }
+.nav__toggle.open span:nth-child(3) { top: 8px; transform: rotate(-45deg); }
+
+/* 全屏覆盖菜单（桌面 / 移动通用） */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(14, 14, 14, 0.97);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 0 10vw;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-2%);
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s;
+}
+.mobile-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
+.mobile-menu a {
+  font-family: "Bodoni Moda", "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.mobile-menu a:hover { color: var(--muted); }
+/* 菜单分组小标签（明确"作品"分组） */
+.menu__label {
+  font-family: "Inter", "Noto Sans SC", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.7;
+  margin-top: 1.6rem;
+}
+/* 当前所在页高亮，让导航明确指示位置 */
+.mobile-menu a.is-current { opacity: 0.5; }
+
+/* ---------- 首页引言（编辑式短句，区分首页与其他页） ---------- */
+.home-intro { padding: 14vh 6vw 2vh; max-width: 1440px; margin: 0 auto; }
+.home-intro__text {
+  font-family: "Bodoni Moda", "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  line-height: 1.4;
+  max-width: 24ch;
+  margin: 0;
+}
+
+/* ---------- Hero 首屏：横向轮播 + 居中纤细品牌 ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  /* 深炭占位渐变：外链大图加载完成前不再是刺眼纯黑，呈现为有层次的暗场 */
+  background: radial-gradient(125% 120% at 50% 38%, #1b1916 0%, #121110 55%, #0e0e0e 100%);
+}
+/* 轮播改为层叠交叉淡入淡出：消除「整屏横向推拉」带来的眩晕感（眼花），
+   改为安静的叠化转场，更贴合留白编辑风。轨道与幻灯片均为铺满视口的绝对定位层。 */
+.hero__track { position: absolute; inset: 0; will-change: opacity; }
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;            /* 默认隐藏，由 JS 控制交叉淡入 */
+}
+.hero__slide:first-child { opacity: 1; }  /* 无 JS / 加载前兜底：首图可见 */
+/* 每张背景图持续缓慢放大（唯一自带自动播放的动画） */
+.hero__img-scale {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  animation: heroKenBurns 24s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes heroKenBurns {
+  0%   { transform: scale(1.25); }
+  50%  { transform: scale(1.05); }
+  100% { transform: scale(1.25); }
+}
+.hero__slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+/* 纯色压暗层：保证品牌标识可读（非装饰渐变） */
+.hero__overlay { position: absolute; inset: 0; background: rgba(10, 9, 7, 0.5); z-index: 1; }
+.hero__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  padding: 0 6vw;
+}
+/* 纤细几何实心品牌标识：参考 Wutopia Lab — 单线几何无衬线、锐利尖角、白色实心单线条、严禁双线空心边框 */
+.hero__brand {
+  margin: 0;
+  font-family: "Orbitron", sans-serif;     /* 恢复 Orbitron 几何无衬线 */
+  font-size: clamp(1.9rem, 6vw, 4.2rem);
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  text-align: center;
+  color: rgba(244,239,231,0.72);          /* 白色 + 微透明 → 背景渗入，笔画视觉更细 */
+  white-space: nowrap;                     /* 严格禁止换行 */
+  line-height: 1;                           /* 所有字母严格同一条水平线 */
+  opacity: 0; /* 由 GSAP 入场显现 */
+}
+/* 底部居中 Scroll 向下指引（简洁箭头） */
+.hero__scroll {
+  position: absolute;
+  bottom: 5vh; left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  background: none; border: none;
+  cursor: pointer;
+  color: var(--fg);
+  opacity: 0; /* 由 GSAP 显现 */
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+/* 简洁向下箭头（CSS 绘制，无图片依赖） */
+.hero__scroll-arrow {
+  width: 14px; height: 14px;
+  border-right: 1.5px solid var(--fg);
+  border-bottom: 1.5px solid var(--fg);
+  transform: translateY(0) rotate(45deg);  /* translateY 置于 rotate 之前 → 沿屏幕竖直轴位移 */
+  animation: arrowBounce 2s ease-in-out infinite;
+}
+@keyframes arrowBounce {
+  /* translateY 写在 rotate 之前：先绘制向下箭头(shape)，再整体竖直上下浮动，轨迹纯上下 */
+  0%, 20%  { transform: translateY(0) rotate(45deg); opacity: 0.4; }
+  50%      { transform: translateY(7px) rotate(45deg); opacity: 1; }
+  80%, 100%{ transform: translateY(0) rotate(45deg); opacity: 0.4; }
+}
+
+/* ---------- 通用区块 ---------- */
+.section { padding: 16vh 6vw; max-width: 1440px; margin: 0 auto; }
+.section__label {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  letter-spacing: 0.12em;
+  text-transform: none;
+  color: var(--muted);
+  margin-bottom: 1.8rem;
+}
+.section__title {
+  font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+  line-height: 1.12;
+  margin-bottom: 2rem;
+}
+
+/* ---------- 关于：图文错落 ---------- */
+.about__grid {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 6vw;
+  align-items: center;
+}
+.about__media img { width: 100%; height: auto; display: block; }
+.about__text p {
+  font-size: 1.05rem;
+  max-width: 46ch;
+  margin: 0 0 1.3rem;
+}
+.about__sign {
+  font-family: "Bodoni Moda", "Cormorant Garamond", "Noto Serif SC", serif;
+  color: var(--muted);
+  margin-top: 1.6rem !important;
+}
+
+/* 编辑式头部：小标签 + 大号斜体宣言语句（强化建筑作品集气质） */
+.about__head { margin-bottom: 5vh; }
+
+/* ---------- 作品：杂志流 ---------- */
+.work {
+  display: block; /* <a> 作为整块可点击 */
+  margin-bottom: 16vh;
+  text-decoration: none; /* 去除链接下划线 */
+  color: inherit;
+  cursor: pointer;
+}
+/* 作品可点击提示：仅文字变色，图片无悬浮动效（遵循设计规范） */
+.work__view {
+  display: inline-block;
+  margin-top: 1.4rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+.work:hover .work__view,
+.work:focus-visible .work__view { color: var(--charcoal); }
+.work__media {
+  position: relative;
+  overflow: hidden;
+  background: #1a1815; /* 图片未加载时的占位色，非装饰块 */
+}
+.work__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 通栏大图（带视差） */
+.work--full .work__media { height: 82vh; }
+.work--full .work__img {
+  position: absolute;
+  top: -10%; left: 0;
+  width: 100%; height: 120%;
+  will-change: transform;
+}
+
+/* 左右图文错位 */
+.work--split {
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: 5vw;
+  align-items: end;
+}
+.work--split.reverse { grid-template-columns: 4fr 7fr; }
+.work--split .work__media { height: 70vh; }
+.work--split.reverse .work__media { order: 2; }
+.work--split .work__text { margin-top: 10vh; } /* 错落偏移 */
+.work--split.reverse .work__text { order: 1; margin-top: 0; margin-bottom: 10vh; }
+
+.work__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.6rem;
+}
+.work__head { display: flex; align-items: baseline; gap: 1rem; }
+.work__index {
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+.work__name { font-size: clamp(1.9rem, 3.5vw, 2.9rem); }
+.work__desc {
+  max-width: 50ch;
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+/* ---------- 联系 ---------- */
+.contact__title { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.1; }
+.contact__email {
+  display: inline-block;
+  margin-top: 1.6rem;
+  font-family: "Bodoni Moda", "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  color: var(--charcoal);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.contact__email:hover { color: var(--muted); }
+.contact__meta {
+  margin-top: 3rem;
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 页脚 ---------- */
+.footer {
+  padding: 4vh 6vw;
+  border-top: 1px solid rgba(42, 38, 32, 0.1);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+/* ---------- 作品详情页 ---------- */
+.detail__back {
+  display: inline-block;
+  margin: 14vh 0 0 6vw;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.detail__back:hover { color: var(--charcoal); }
+
+.detail__head {
+  padding: 6vh 6vw 4vh;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.detail__index {
+  font-size: 0.85rem;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+}
+.detail__title {
+  font-family: "Bodoni Moda", "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 1.05;
+  margin: 1rem 0 1.8rem;
+}
+.detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.detail__meta b { color: var(--charcoal); font-weight: 500; margin-right: 0.5rem; }
+
+/* 设计思路：左标签 + 右正文 */
+.detail__concept {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 6vw 14vh;
+  display: grid;
+  grid-template-columns: 3fr 7fr;
+  gap: 6vw;
+}
+.detail__concept .section__label { margin-bottom: 0; }
+.detail__concept p { font-size: 1.1rem; max-width: 58ch; margin: 0 0 1.4rem; }
+.detail__concept p:first-of-type { font-size: 1.3rem; line-height: 1.6; }
+
+/* 完整作品展示 */
+.detail__gallery {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 6vw 8vh;
+}
+.detail__gallery .section__label { margin-bottom: 4vh; }
+.detail__figure {
+  position: relative;
+  aspect-ratio: 1 / 1.414;   /* A3 竖向比例（297×420mm，1:√2） */
+  overflow: hidden;
+  background: var(--bg);     /* 与页面底色一致：contain 留白处融入背景，不显突兀 */
+  margin-bottom: 10vh;
+}
+.detail__figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain;       /* 完整显示图片、不裁切：上传 A3 竖版但像素尺寸不同也能原比例展示 */
+  will-change: transform;
+}
+/* 画廊通栏图（.detail__gallery 直接子元素）改为居中 A3 竖版画板，避免满宽时过高 */
+.detail__gallery > .detail__figure {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* 画廊统一为居中 A3 竖版画板，已不再使用对图并排排版 */
+.detail__cap {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* 上一篇 / 下一篇 */
+.detail__pager {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 6vw 16vh;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  border-top: 1px solid rgba(42, 38, 32, 0.1);
+  padding-top: 4vh;
+}
+.detail__pager a {
+  text-decoration: none;
+  color: var(--charcoal);
+  transition: color 0.3s ease;
+}
+.detail__pager a:hover { color: var(--muted); }
+.detail__pager span {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.detail__pager .next { text-align: right; }
+
+@media (max-width: 860px) {
+  .detail__concept { grid-template-columns: 1fr; gap: 2vh; }
+  .detail__figure { aspect-ratio: 1 / 1.414; height: auto; }
+}
+
+/* ---------- 悬浮头像按钮（右下角） ---------- */
+.avatar-btn {
+  position: fixed;
+  right: 22px; bottom: 22px;
+  z-index: 60;
+  width: 54px; height: 54px;
+  border-radius: 50%;          /* 头像按钮：圆形（用户明确要求的悬浮控件） */
+  overflow: hidden;
+  background: #1a1815;         /* 头像图片加载前的优雅深炭占位，避免纯黑圆 */
+  border: 1px solid var(--line);
+  display: block;
+  transition: transform 0.4s ease, border-color 0.3s ease;
+}
+.avatar-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-btn:hover { transform: scale(1.06); border-color: var(--fg); }
+
+/* ---------- 顶层装饰大字（慢速视差层） ---------- */
+.about { position: relative; isolation: isolate; }
+.deco {
+  position: absolute;
+  font-family: "Bodoni Moda", "Noto Serif SC", serif;
+  font-size: clamp(8rem, 22vw, 20rem);
+  line-height: 1;
+  font-weight: 600;
+  color: rgba(244, 239, 231, 0.05); /* 极淡，仅作纵深层次 */
+  pointer-events: none;
+  user-select: none;
+  z-index: -1; /* 置于文案之下 */
+}
+
+/* ---------- 区块间柔和渐变遮罩过渡（避免生硬分割） ---------- */
+/* 仅作用于首页作品分屏大图(.work-panel__media 内)，避免连带套到详情页画廊图片(.detail__gallery)导致每张图顶/底出现阴影遮挡 */
+.work__media::after,
+.work-panel__media .detail__figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 14, 14, 0.55) 0%,
+    rgba(14, 14, 14, 0) 16%,
+    rgba(14, 14, 14, 0) 84%,
+    rgba(14, 14, 14, 0.55) 100%
+  );
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 22vh;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(14, 14, 14, 0), var(--bg));
+}
+
+/* ---------- 入场动画（只执行一次，GSAP 接管时为 opacity 优先） ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+/* 交错延时（仅在无 GSAP/ScrollTrigger 的降级路径使用，须与 js/main.js 的 0.2s/级 保持一致） */
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+.delay-3 { transition-delay: 0.6s; }
+.delay-4 { transition-delay: 2s; }
+
+/* ---------- 全屏分屏（每次只显示一个部分） ---------- */
+.panel {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;       /* 一次滑动只走一格，杜绝半屏卡顿 */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 6vw;
+}
+/* Hero 首屏轮播须铺满整屏：清除 .panel 的左右内边距，
+   否则轨道被推离视口左侧，露出底色形成「左侧黑条」。 */
+.hero.panel { padding: 0; }
+/* 顶部大号淡编号，明确"这是第几个部分" */
+.panel__num {
+  position: absolute;
+  top: 8vh; left: 6vw;
+  font-family: "Bodoni Moda", "Noto Serif SC", serif;
+  font-size: clamp(3rem, 9vw, 7rem);
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(244, 239, 231, 0.06);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+/* 关于分屏：图片在 100vh 内不溢出 */
+.panel .about__media { display: flex; }
+.panel .about__media img { max-height: 62vh; width: auto; object-fit: contain; }
+
+/* ---------- 右侧 7 段进度点（明确分屏数量 + 当前位置） ---------- */
+.side-dots {
+  position: fixed;
+  right: 22px; top: 50%;
+  transform: translateY(-50%);
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.side-dots a {
+  position: relative;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--fg);
+  opacity: 0.38;
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease;
+}
+.side-dots a span {
+  position: absolute;
+  right: 20px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--fg);
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+.side-dots a:hover span { opacity: 0.85; }
+.side-dots a.is-active {
+  opacity: 1;
+  background: var(--fg);
+  transform: scale(1.3);
+}
+
+/* ---------- 作品分屏：左文右图两栏 ---------- */
+.work-panel__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+  align-items: center;
+}
+.work-panel__text { max-width: 560px; }
+.work-panel__concept {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 1.4rem 0 1.6rem;
+  max-width: 46ch;
+  opacity: 0.9;
+}
+.work-panel__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  transition: transform 0.6s ease;
+}
+.work-panel__media .detail__figure {
+  aspect-ratio: 16 / 10;   /* 首页大图用 16:10 横版，与封面 cover.jpg(1920×1200) 一致 */
+  height: auto;
+  margin: 0;
+  display: block;
+}
+/* 首页大图：填满 16:10 画框、不缩放裁切（与封面同比例，完整显示 1920×1200） */
+.work-panel__media .detail__figure img {
+  position: relative;
+  top: 0;
+  height: 100%;
+  object-fit: cover;
+}
+/* 查看项目按钮：细边框 + 文字 + 箭头（参照参考图 THE TEAM 样式） */
+.work-panel__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.7em 1.4em;
+  border: 1px solid var(--line);
+  font-family: "Inter", "Noto Sans SC", sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg);
+  text-decoration: none;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.work-panel__cta:hover { color: var(--muted); border-color: var(--muted); }
+
+/* 作品分屏大图：hover 整框（边框 + 图片）一起缩放 */
+.work-panel__media:hover {
+  transform: scale(1.03);
+}
+
+/* ---------- 联系分屏底部版权 ---------- */
+.panel .panel__foot {
+  position: absolute;
+  bottom: 4.5vh; left: 6vw; right: 6vw;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+/* ---------- 移动端：分屏降级为 proximity + 自适应高度，避免内容被裁切 ---------- */
+@media (max-width: 860px) {
+  html { scroll-snap-type: y proximity; }
+  .panel {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    justify-content: flex-start;
+    padding: 14vh 6vw 10vh;
+  }
+  .hero.panel { height: 100vh; height: 100dvh; overflow: hidden; }
+  .panel__num { top: 5vh; font-size: clamp(2.4rem, 16vw, 4rem); }
+  .side-dots { display: none; }
+  .work-panel__inner { grid-template-columns: 1fr; gap: 4vh; }
+  .work-panel__media { aspect-ratio: 16 / 10; height: auto; }
+  .panel .about__media img { max-height: none; width: 100%; }
+}
+
+/* ---------- 响应式：平板 / 手机 ---------- */
+@media (max-width: 860px) {
+  .nav__links { display: none; }
+  .nav__toggle { display: block; }
+
+  .section { padding: 12vh 6vw; }
+
+  .about__grid { grid-template-columns: 1fr; gap: 4vh; }
+  .about__head { margin-bottom: 4vh; }
+
+  .work--split,
+  .work--split.reverse { grid-template-columns: 1fr; gap: 2.5vh; }
+  .work--split.reverse .work__media { order: 0; }
+  .work--split .work__text,
+  .work--split.reverse .work__text { order: 0; margin: 0; }
+
+  .work--full .work__media,
+  .work--split .work__media { height: 56vh; }
+}
+
+/* ---------- 旧版幕布转场（仅供 about/contact/works 存档页使用；首页已改为分屏） ---------- */
+#page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--bg);
+  transform: translateY(100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+#page-transition .pt-brand {
+  font-family: "Bodoni Moda", "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: clamp(1.2rem, 4vw, 2.2rem);
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  color: var(--fg);
+}
+
+/* 尊重用户的减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; scroll-snap-type: none; }
+  .hero__img-scale { animation: none; transform: scale(1.08); }
+  .hero__brand,
+  .hero__scroll { opacity: 1; transform: none; }
+  .hero__scroll-line::after { animation: none; }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>水岸剧场 · PORTFOLIO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { cream: "#F4EFE7", charcoal: "#2A2620", muted: "#8C8378" },
+          fontFamily: {
+            serif: ['"Bodoni Moda"', '"Cormorant Garamond"', '"Noto Serif SC"', "serif"],
+            sans: ['Inter', '"Noto Sans SC"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="../css/style.css?v=20260813i" />
+</head>
+
+<body class="work-detail">
+  <div id="page-transition" aria-hidden="true"><span class="pt-brand">PORTFOLIO</span></div>
+  <script>
+    (function () { try { if (sessionStorage.getItem("pt") === "1") { var o = document.getElementById("page-transition"); if (o) { o.classList.add("no-trans"); o.style.transform = "translateY(0)"; } } } catch (e) {} })();
+  </script>
+
+  <header id="nav" class="nav">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__brand">PORTFOLIO</a>
+      <button id="nav-toggle" class="nav__toggle" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 全屏覆盖菜单：明确列出全部 7 个页面 -->
+  <div id="mobile-menu" class="mobile-menu">
+    <a href="../index.html">首页</a>
+    <a href="../about.html">关于</a>
+    <span class="menu__label">作品 · Works</span>
+    <a href="work-1.html">作品 01 · 留白美术馆</a>
+    <a href="work-2.html">作品 02 · 山隐居所</a>
+    <a href="work-3.html">作品 03 · 城市脉络图书馆</a>
+    <a href="work-4.html">作品 04 · 水岸剧场</a>
+    <a href="../contact.html">联系</a>
+  </div>
+
+  <main>
+    <a class="detail__back" href="../index.html#work-4">← 返回作品总览</a>
+
+    <header class="detail__head">
+      <p class="detail__index reveal">项目 04 / Selected Work</p>
+      <h1 class="detail__title reveal delay-1">水岸剧场</h1>
+      <div class="detail__meta reveal delay-2">
+        <span><b>类型</b>文化建筑</span>
+        <span><b>地点</b>中国 千岛湖</span>
+        <span><b>年份</b>2023</span>
+        <span><b>规模</b>6,500 ㎡</span>
+      </div>
+    </header>
+
+    <section class="detail__concept">
+      <p class="section__label reveal">设计思路 / Concept</p>
+      <div>
+        <p class="reveal delay-1">剧场不必封闭，它可以向水面彻底打开。</p>
+        <p class="reveal delay-2">
+          一袭薄壳混凝土屋顶悬挑于湖面之上，将主舞台轻轻倒映进水里。
+          白天它是遮阳的灰空间，夜晚灯光亮起，建筑与倒影合为完整的圆。
+        </p>
+        <p class="reveal delay-3">
+          观众席以缓坡没入岸线，演出开始的那一刻，自然与人工的边界被悄然抹去。
+        </p>
+      </div>
+    </section>
+
+    <section class="detail__gallery">
+      <p class="section__label reveal">完整作品展示 / Gallery</p>
+
+      <figure class="detail__figure parallax-wrap reveal">
+        <img class="parallax-img" src="../images/work-4/gallery-1.jpg" alt="悬挑薄壳屋顶" />
+      </figure>
+
+      <figure class="detail__figure parallax-wrap reveal">
+        <img class="parallax-img" src="../images/work-4/gallery-2.jpg" alt="水面倒影" />
+      </figure>
+      <figure class="detail__figure parallax-wrap reveal delay-1">
+        <img class="parallax-img" src="../images/work-4/gallery-3.jpg" alt="缓坡观众席" />
+      </figure>
+
+      <figure class="detail__figure parallax-wrap reveal">
+        <img class="parallax-img" src="../images/work-4/gallery-4.jpg" alt="夜景灯光" />
+      </figure>
+    </section>
+
+    <nav class="detail__pager">
+      <a class="prev" href="work-3.html"><span>← 上一篇</span>城市脉络 · 图书馆</a>
+      <a class="next" href="work-1.html"><span>下一篇 →</span>留白美术馆</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 PORTFOLIO</span>
+    <span>Designed with Vibe Coding</span>
+  </footer>
+
+  <!-- 右下角悬浮头像按钮 -->
+  <a class="avatar-btn" href="../contact.html" aria-label="联系主理人">
+    <img src="https://picsum.photos/seed/arch-avatar/200/200" alt="主理人头像" />
+  </a>
+
+  <!-- 平滑滚动 + 滚动驱动动画 -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="../js/main.js?v=20260813w"></script>
+</body>
+</html>
